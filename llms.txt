@@ -1,6 +1,6 @@
 # MOOVE – smart RFID labels
 
-> 126 UHF, HF/NFC and dual-frequency RFID labels and tags with datasheets; custom printing, encoding and samples. Contact info@moove.com.tr.
+> RFID label manufacturing to order: customers choose face material, adhesive and chip; MOOVE produces, prints and encodes the label. 126 reference UHF, HF/NFC and dual-frequency constructions with datasheets. Contact info@moove.com.tr.
 
 ## Product families
 - [UHF RFID Labels](https://www.moove.com.tr/products/uhf-rfid-labels/): 67 products
@@ -14,6 +14,9 @@
 - [RFID Flag Labels](https://www.moove.com.tr/products/rfid-flag-labels/): 3 products
 - [Walmart-Compliant RFID Labels](https://www.moove.com.tr/products/walmart-rfid-labels/): 4 products
 
-## Guides
-- [RFID technology guide](https://www.moove.com.tr/technology/)
-- [Applications](https://www.moove.com.tr/applications/)
+## Pages
+- [Manufacturing](https://www.moove.com.tr/manufacturing/)
+- [Industry solutions](https://www.moove.com.tr/industries/)
+- [Selection wizard](https://www.moove.com.tr/selection-wizard/)
+- [Knowledge center](https://www.moove.com.tr/knowledge/)
+- [Get a quote](https://www.moove.com.tr/quote/)
