@@ -20,25 +20,25 @@
       return { it: it, p: p };
     }).filter(function (x) { return x.p > 3; }).sort(function (x, y) { return y.p - x.p; }).slice(0, 4);
     var fr = a.fr || (puan[0] ? puan[0].it.fr : 'uhf');
-    var FR = { uhf: 'UHF RFID (860–960 MHz) — read with fixed or handheld readers', nfc: 'HF / NFC (13.56 MHz) — read with smartphones and HF readers', dual: 'Dual frequency — UHF for readers and NFC for smartphones' };
-    var CHIP = { uhf: 'UHF chip such as NXP UCODE 9 or Impinj M830; on-metal or high-memory chips where required', nfc: a.app === 'library' ? 'HF chip such as NXP ICODE SLIX2 (ISO 15693)' : 'NFC chip such as NXP NTAG213 / NTAG216 (NFC Forum Type 2)', dual: 'Dual-frequency chip such as EM Microelectronic EM4425 (UHF + NFC)' };
+    var FR = { uhf: WL.fr_uhf, nfc: WL.fr_nfc, dual: WL.fr_dual };
+    var CHIP = { uhf: WL.chip_uhf, nfc: a.app === 'library' ? WL.chip_lib : WL.chip_nfc, dual: WL.chip_dual };
     var face, adh;
-    if (a.m === 'hard') { face = 'Rigid tag body — ABS, PCB, ceramic or polyester construction'; adh = 'Screw, rivet, cable tie or double-sided tape'; }
-    else if (a.s === 'fabric') { face = a.e === 'wash' ? 'Wash-resistant textile tag construction' : 'Textile label or hang tag'; adh = a.m === 'label' ? 'Adhesive suited to the fabric — tested on your item' : 'Sewn-in or hang-tag attachment'; }
-    else if (a.s === 'metal') { face = 'On-metal construction — printable PET face or rigid body, metal-tuned inlay'; adh = 'Strong permanent acrylic or double-sided tape'; }
-    else if (a.e === 'heat') { face = 'Heat-resistant face such as polyimide (PI) or PET, verified for your process'; adh = 'Adhesive selected and tested for your temperature range'; }
-    else if (a.e === 'outdoor' || a.e === 'harsh' || a.s === 'plastic' || a.s === 'rubber') { face = 'White PP, BOPP or PET film'; adh = a.s === 'plastic' ? 'Strong permanent rubber-based or high-tack hot-melt' : 'Permanent acrylic'; }
-    else if (a.s === 'glass') { face = 'White or clear PET / PP film'; adh = 'Clear permanent acrylic'; }
-    else { face = 'Coated paper — or PP film if the label must resist moisture'; adh = 'General-purpose permanent rubber-based'; }
-    var rows = [['Frequency', FR[fr]], ['Chip', CHIP[fr]], ['Face material', face], ['Adhesive / fixing', adh], ['Printing & encoding', 'Blank, pre-printed or variable data; EPC / NFC encoded and matched to the print']];
-    var ozet = 'Selection Wizard answers:\n' + ['app', 'fr', 's', 'e', 'm'].map(function (k) { return '- ' + (L[k][a[k]] || 'Not sure').trim(); }).join('\n') + '\n\nSuggested construction:\n' + rows.map(function (r) { return '- ' + r[0] + ': ' + r[1]; }).join('\n');
-    var h = '<span class="ey">Your recommendation</span><h2>Suggested construction</h2><table>' + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td><b>' + esc(r[1]) + '</b></td></tr>'; }).join('') + '</table>' +
-      '<p class="note">A starting point — we confirm the final construction with samples on your product and reader set-up.</p>';
-    if (puan.length) h += '<h3 style="margin-bottom:14px">Matching label types</h3><div class="grid g4">' + puan.map(function (x) {
-      return '<a class="card" href="' + x.it.u + '"><div class="im pr"><img src="' + x.it.i + '" alt="' + esc(x.it.n) + '" loading="lazy"></div><div class="bd"><span class="k">' + esc(x.it.f) + '</span><b>' + esc(x.it.n) + '</b><small>' + x.it.c + ' products</small></div></a>';
+    if (a.m === 'hard') { face = WL.face_hard; adh = WL.adh_hard; }
+    else if (a.s === 'fabric') { face = a.e === 'wash' ? WL.face_wash : WL.face_textile; adh = a.m === 'label' ? WL.adh_fab_label : WL.adh_fab_sewn; }
+    else if (a.s === 'metal') { face = WL.face_metal; adh = WL.adh_metal; }
+    else if (a.e === 'heat') { face = WL.face_heat; adh = WL.adh_heat; }
+    else if (a.e === 'outdoor' || a.e === 'harsh' || a.s === 'plastic' || a.s === 'rubber') { face = WL.face_film; adh = a.s === 'plastic' ? WL.adh_plastic : WL.adh_acrylic; }
+    else if (a.s === 'glass') { face = WL.face_glass; adh = WL.adh_glass; }
+    else { face = WL.face_paper; adh = WL.adh_paper; }
+    var rows = [[WL.r_freq, FR[fr]], [WL.r_chip, CHIP[fr]], [WL.r_face, face], [WL.r_adh, adh], [WL.r_print, WL.print]];
+    var ozet = WL.answers + '\n' + ['app', 'fr', 's', 'e', 'm'].map(function (k) { return '- ' + (L[k][a[k]] || WL.notsure).trim(); }).join('\n') + '\n\n' + WL.suggested + '\n' + rows.map(function (r) { return '- ' + r[0] + ': ' + r[1]; }).join('\n');
+    var h = '<span class="ey">' + WL.your + '</span><h2>' + WL.sug_h + '</h2><table>' + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td><b>' + esc(r[1]) + '</b></td></tr>'; }).join('') + '</table>' +
+      '<p class="note">' + WL.note + '</p>';
+    if (puan.length) h += '<h3 style="margin-bottom:14px">' + WL.match + '</h3><div class="grid g4">' + puan.map(function (x) {
+      return '<a class="card" href="' + x.it.u + '"><div class="im pr"><img src="' + x.it.i + '" alt="' + esc(x.it.n) + '" loading="lazy"></div><div class="bd"><span class="k">' + esc(x.it.f) + '</span><b>' + esc(x.it.n) + '</b><small>' + x.it.c + ' ' + WL.products + '</small></div></a>';
     }).join('') + '</div>';
-    else h += '<p>No standard label type matches all your answers — this is exactly what we build to order. Send us your answers and we will propose a construction.</p>';
-    h += '<div class="btns" style="margin-top:24px"><a class="btn bp" href="' + QU + '?wizard=' + encodeURIComponent(ozet) + '">Get a quote with these answers →</a></div>';
+    else h += '<p>' + WL.none + '</p>';
+    h += '<div class="btns" style="margin-top:24px"><a class="btn bp" href="' + QU + '?wizard=' + encodeURIComponent(ozet) + '">' + WL.quote + '</a></div>';
     out.innerHTML = h; out.hidden = false; out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 })();
