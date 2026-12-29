@@ -1,6 +1,6 @@
 # MOOVE – smart RFID labels
 
-> RFID label manufacturing to order: customers choose face material, adhesive and chip; MOOVE produces, prints and encodes the label. 126 reference UHF, HF/NFC and dual-frequency constructions with datasheets. Languages: Turkish (root). Contact info@moove.com.tr.
+> RFID label manufacturing to order: customers choose face material, adhesive and chip; MOOVE produces, prints and encodes the label. 126 reference UHF, HF/NFC and dual-frequency constructions with datasheets. Languages: Turkish (root), /en/, /de/, /es/, /fr/, /it/, /pt/. Contact info@moove.com.tr.
 
 ## Product families
 - [rfid-uhf-rfid-etiketler](https://www.moove.com.tr/products/uhf-rfid-labels/)
